@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>TA admin — Physics Quiz</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+ .wrap.wide{max-width:1280px}
+ .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+ .tab{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 16px;font-weight:700;color:var(--muted)}
+ .tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+ .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+ .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+ .stat b{display:block;font-size:1.5rem;color:var(--accent)} .stat span{font-size:.82rem;color:var(--muted)}
+ .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}
+ .tools>div{min-width:150px;flex:1} .tools label{margin-top:0}
+ .tblwrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:12px;max-height:68vh}
+ table.t{border-collapse:collapse;width:100%;font-size:.88rem}
+ table.t th{position:sticky;top:0;background:#eef1f8;text-align:left;padding:8px 10px;white-space:nowrap;cursor:pointer;z-index:1}
+ table.t td{padding:7px 10px;border-top:1px solid #edf0f6;white-space:nowrap}
+ table.t tr.row:hover{background:#f6f8ff;cursor:pointer}
+ .fl{display:inline-block;background:#fff1e6;color:#9a3412;border:1px solid #fdba74;border-radius:99px;padding:0 8px;font-size:.76rem;margin-right:4px}
+ .fl.red{background:#fee4e2;color:#912018;border-color:#fda29b}
+ .pill{border-radius:99px;padding:1px 9px;font-size:.78rem;font-weight:700}
+ .pill.g{background:#dcfae6;color:#067647}.pill.y{background:#fef0c7;color:#93370d}.pill.r{background:#fee4e2;color:#b42318}.pill.n{background:#eef1f8;color:#475467}
+ .detail{position:fixed;inset:0;background:rgba(15,20,40,.55);z-index:60;overflow:auto;padding:20px 12px}
+ .detail .box{background:#fff;border-radius:16px;max-width:980px;margin:0 auto;padding:20px}
+ table.s{border-collapse:collapse;width:100%;font-size:.9rem}table.s td,table.s th{border-top:1px solid #edf0f6;padding:6px 8px;text-align:left}
+ .okc{color:var(--ok);font-weight:800}.nc{color:var(--bad);font-weight:800}
+ pre.log{background:#0f172a;color:#d1fae5;border-radius:10px;padding:12px;font-size:.85rem;white-space:pre-wrap;max-height:240px;overflow:auto}
+ .qe-bar{}
+ .qe-barbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+ .qe .qe-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+ .qe .qe-head b{font-size:1.15rem}
+ .qe-btns{display:flex;gap:6px;flex-wrap:wrap}
+ .qe-row4{display:grid;grid-template-columns:2fr 1.2fr .7fr .7fr;gap:12px}
+ .qe-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+ @media(max-width:760px){.qe-row4,.qe-row2{grid-template-columns:1fr 1fr}}
+ .qe textarea{width:100%;font:inherit;padding:10px 12px;border:1.5px solid #B9C4D8;border-radius:8px}
+ .qe-t{width:100%;border-collapse:collapse;margin:4px 0 6px}
+ .qe-t th{text-align:left;font-size:.8rem;color:var(--muted);font-weight:600;padding:2px 4px}
+ .qe-t td{padding:3px 4px}
+ .qe-t input{padding:7px 9px;font-size:.92rem}
+ .qe-t input.mono{font-family:var(--mono)}
+ .qe-img{max-width:100%;max-height:180px;border:1px solid var(--line);border-radius:6px;margin-top:28px}
+ .qe-pv{margin-top:12px;border-top:1.5px dashed var(--line);padding-top:12px}
+ #qe-status.ok{color:var(--ok);font-weight:600} #qe-status.bad{color:var(--bad);font-weight:600}
+ .keybox{background:#fffbea;border:1px dashed #e6c200;border-radius:10px;padding:2px 8px;font-family:ui-monospace,Consolas,monospace}
+</style>
+<script defer src="vendor/katex/katex.min.js"></script>
+<script src="config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/backend.js"></script>
+<script defer src="js/admin.js"></script>
+<script defer src="js/editor.js"></script>
+</head>
+<body>
+<div class="wrap wide">
+  <header class="hero"><h1>TA admin · <span id="ad-sub"></span></h1><div class="sub">Results, answer-key lookup, student test mode</div></header>
+  <div id="ad-banner"></div>
+
+  <!-- login -->
+  <section id="login" class="card" style="max-width:520px">
+    <h2>TA sign-in</h2>
+    <div id="lg-live">
+      <label for="lg-email">TA email (Firebase account)</label><input type="email" id="lg-email" autocomplete="username">
+      <label for="lg-pass">Password</label><input type="password" id="lg-pass" autocomplete="current-password">
+    </div>
+    <label for="lg-key">Answer-key passphrase</label><input type="password" id="lg-key" autocomplete="off">
+    <div class="err hidden" id="lg-err"></div>
+    <div style="margin-top:16px"><button class="btn" id="lg-go">Sign in</button></div>
+  </section>
+
+  <!-- app -->
+  <section id="app" class="hidden">
+    <div class="tabs">
+      <button class="tab on" data-tab="results">Results</button>
+      <button class="tab" data-tab="settings">Quiz settings</button>
+      <button class="tab" data-tab="questions">Questions</button>
+      <button class="tab" data-tab="preview">Student preview &amp; answer key</button>
+      <button class="tab" data-tab="tools">Tools</button>
+    </div>
+
+    <div id="tab-results">
+      <div class="tools">
+        <div style="max-width:230px"><label>Data source</label><select id="src"></select></div>
+        <div><label>Search</label><input type="text" id="q" placeholder="name / email / code"></div>
+        <div style="max-width:150px"><label>Section</label><select id="fs"></select></div>
+        <div style="max-width:180px"><label>TA</label><select id="ft"></select></div>
+        <div style="max-width:190px"><label>Show</label><select id="fk">
+          <option value="">everyone</option><option value="nosub">started, not submitted</option><option value="noup">no upload yet</option>
+          <option value="flag">flagged</option><option value="ok">clean (submitted + uploaded)</option></select></div>
+        <div style="max-width:560px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="btn-load">⟳ Refresh</button><button class="btn alt" id="btn-csv">Export CSV</button><a class="btn alt hidden" id="btn-drive" target="_blank" rel="noopener" href="#">PDFs in Drive ↗</a></div>
+      </div>
+      <div class="tools" style="margin-top:8px;align-items:center">
+        <label class="check" style="margin:0;flex:2;min-width:300px"><input type="checkbox" id="chk-q"><span>Check locked answers per question (adds ~5 reads per student — tick once, after the quiz)</span></label>
+        <div style="flex:0 0 auto;min-width:0"><button class="btn alt small" id="btn-full">Full reload</button></div>
+      </div>
+      <div class="hint" id="load-info" style="margin-top:6px"></div>
+      <div class="hint" id="reads-info"></div>
+      <div class="stats" id="stats"></div>
+      <div class="tblwrap"><table class="t" id="tbl"></table></div>
+      <div class="card" style="margin-top:14px"><h2 style="font-size:1rem">By TA</h2><div id="byta"></div></div>
+    </div>
+
+    <div id="tab-settings" class="hidden card" style="max-width:720px">
+      <h2>Quiz time</h2>
+      <p class="hint">Cairo time. Students see a change the next time they open or reload the quiz page, and the quiz always checks the saved time when a student presses Start.</p>
+      <div class="row2">
+        <div><label for="s-open">Opens</label><input type="datetime-local" id="s-open"></div>
+        <div><label for="s-close">Closes</label><input type="datetime-local" id="s-close"></div>
+      </div>
+      <p class="hint" id="s-help"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+        <button class="btn" id="s-save">Save times</button>
+        <button class="btn alt" id="s-now">Open now</button>
+        <button class="btn alt" id="s-closenow">Close now</button>
+      </div>
+      <p id="s-status" style="margin-top:14px"></p>
+    </div>
+
+    <div id="tab-questions" class="hidden">
+      <div class="card qe-bar">
+        <div><b id="qe-sum"></b> <span class="bad" id="qe-dirty"></span></div>
+        <div class="qe-barbtns">
+          <button class="btn" id="qe-save">Save questions</button>
+          <button class="btn alt" id="qe-add">+ Add question</button>
+          <button class="btn alt" id="qe-test">Try in test mode</button>
+          <button class="btn alt" id="qe-undo">Undo changes</button>
+          <button class="btn alt" id="qe-defaults">Load default questions</button>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="hint">Preview as student email</span><input type="email" id="qe-email" placeholder="preview@student.local" style="max-width:280px"></div>
+        <div id="qe-status" style="margin-top:10px"></div>
+      </div>
+      <div id="qe-list"></div>
+    </div>
+
+    <div id="tab-preview" class="hidden card">
+      <h2>See any student's questions and the answer key</h2>
+      <p class="hint">Type an email (yours, to test the quiz): you get exactly the numbers that email gets, with the correct values for every step.</p>
+      <div class="tools"><div><label>Email</label><input type="email" id="pv-email" placeholder="ta@university.edu"></div>
+        <div style="max-width:300px;display:flex;gap:8px"><button class="btn" id="pv-go">Show</button><a class="btn alt" href="index.html?test=1" target="_blank" rel="noopener">Open quiz in test mode ↗</a></div></div>
+      <div id="pv-out"></div>
+    </div>
+
+    <div id="tab-tools" class="hidden card">
+      <h2>Tools</h2>
+      <p><button class="btn alt" id="t-self">Run self-test (database + Drive)</button> <span class="hint">Writes a test record the way students do and reads it back, then sends a tiny test PDF to every Drive receiver (it lands in the _TEST folder).</span></p>
+      <p><button class="btn alt" id="t-fake">Generate fake students (local store only)</button> <input type="text" id="t-n" value="1500" style="width:90px;display:inline-block"> <span class="hint">For trying the admin page / checking speed. Never touches Firebase.</span></p>
+      <p><button class="btn alt danger" id="t-wipe">Clear local store</button></p>
+      <pre class="log" id="t-log">ready.</pre>
+    </div>
+  </section>
+</div>
+<div id="detail" class="detail hidden"></div>
+</body>
+</html>

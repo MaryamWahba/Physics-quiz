@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Physics Quiz — Chapters 4 &amp; 5</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script src="config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/backend.js"></script>
+<script defer src="js/quiz.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="course" id="h-course"></p>
+    <h1 id="h-title">Quiz</h1>
+    <p class="sub" id="h-sub"></p>
+    <div id="h-track"></div>
+  </header>
+  <div id="mode-banner"></div>
+
+  <!-- ============ INTRO ============ -->
+  <section id="screen-intro">
+    <div class="card">
+      <div class="status"><span class="dot" id="st-dot"></span><span id="st-text">Checking time…</span></div>
+      <div class="hint" id="st-sub" style="margin-top:4px"></div>
+    </div>
+
+    <div class="card">
+      <h2>Instructions · التعليمات</h2>
+      <ol class="rules" id="rules"></ol>
+    </div>
+
+    <div class="card" id="form-card">
+      <h2>Your details · بياناتك</h2>
+      <label for="f-name">Full name (as in the university records) · الاسم الكامل</label>
+      <input type="text" id="f-name" autocomplete="name" placeholder="First Middle Last">
+      <label for="f-email">Email · البريد الإلكتروني</label>
+      <input type="email" id="f-email" autocomplete="email" inputmode="email" placeholder="you@university.edu">
+      <div class="row2">
+        <div><label for="f-section">Section · السكشن</label><select id="f-section"><option value="">— choose —</option></select></div>
+        <div><label for="f-ta">Your TA · المعيد</label><select id="f-ta"><option value="">— choose —</option></select></div>
+      </div>
+      <div class="hint" id="f-pdfname" style="margin-top:12px"></div>
+      <label class="check"><input type="checkbox" id="f-ok"><span>I have paper, a pen, a calculator and a phone scanner ready, I will solve by hand, and I will not leave this page. / جهّزت الورق والقلم والآلة الحاسبة وتطبيق المسح، وسأحل بخط يدي ولن أغادر هذه الصفحة.</span></label>
+      <div class="err hidden" id="f-err"></div>
+      <div style="margin-top:18px"><button class="btn" id="btn-start" disabled>Start quiz · ابدأ الاختبار</button></div>
+      <a href="#" class="small-link" id="lnk-upload-only">Already submitted and need to upload your PDF from another device? · رفع الحل من جهاز آخر</a>
+    </div>
+
+    <div class="card hidden" id="uponly-card">
+      <h2>Upload only · رفع الحل فقط</h2>
+      <p class="hint">Use exactly the same name, email and section you used for the quiz. This works only if your answers were already submitted.</p>
+      <label for="u-name">Full name</label><input type="text" id="u-name">
+      <label for="u-email">Email</label><input type="email" id="u-email">
+      <div class="row2">
+        <div><label for="u-section">Section</label><select id="u-section"><option value="">— choose —</option></select></div>
+        <div><label for="u-ta">Your TA</label><select id="u-ta"><option value="">— choose —</option></select></div>
+      </div>
+      <div class="err hidden" id="u-err"></div>
+      <div style="margin-top:12px"><button class="btn alt" id="btn-uponly">Continue</button></div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="screen-quiz" class="hidden">
+    <div class="topbar">
+      <div class="in">
+        <div class="stepper" id="stepper" aria-label="Question progress"></div>
+        <div class="clock"><div class="timer" id="timer" aria-live="off">--:--</div><span class="hint">left on Question <b id="qpos">1</b> · الوقت المتبقي</span></div>
+      </div>
+      <div class="drain" id="drain"><i id="prog"></i></div>
+    </div>
+    <div class="idline"><span id="who"></span><span>Paper code <span class="pcode" id="pcode">------</span></span><span>Whole quiz ends in <b id="tleft">--:--</b></span></div>
+    <div class="card fs-warn hidden" id="fs-warn">You left full-screen mode (recorded). <button class="btn small" id="btn-fs">Return to full screen</button></div>
+    <div class="card note" style="margin-top:14px">
+      <b>On every page of your paper:</b> name · section · TA · paper code. For each question copy the given data (draw the circuit), then every step with its formula and units. <b>You cannot come back to a question.</b>
+      <div class="ar">اكتب في كل صفحة: اسمك، والسكشن، واسم المعيد، وكود الورقة. وفي كل سؤال اكتب المعطيات وارسم الدائرة، ثم اكتب كل خطوة بالقانون والوحدة. <b>لا يمكن الرجوع إلى سؤال سابق.</b></div>
+    </div>
+    <div id="questions"></div>
+    <div class="submitbar">
+      <button class="btn good" id="btn-next">Save and go on</button>
+      <span class="hint" id="next-hint">The question also closes by itself when its time runs out.</span>
+    </div>
+  </section>
+
+  <!-- ============ SUBMITTING / DONE ============ -->
+  <section id="screen-done" class="hidden">
+    <div class="card" id="done-status"></div>
+    <div class="card hidden" id="upload-card">
+      <h2>Upload your handwritten solution · ارفع حلّك المكتوب</h2>
+      <p>Scan <b>all</b> your pages into <b>one PDF</b> (Google Drive app → <i>Scan</i>, iPhone Notes → <i>Scan Documents</i>, or CamScanner). Every page must show your name, section, TA and paper code <span class="kbd" id="up-code"></span>.</p>
+      <p>Name the PDF <b>exactly</b>:</p>
+      <div class="fname"><span id="up-fname"></span><button class="btn small alt" id="btn-copyname" type="button">Copy name</button></div>
+      <p class="ar">صوّر كل صفحات الحل في <b>ملف PDF واحد</b>، وسمِّه بالاسم المكتوب أعلاه بالضبط. لا تُقبل الصور ولا أي نوع آخر من الملفات.</p>
+      <div class="status" style="margin:6px 0 12px"><span class="dot" id="up-dot"></span><span id="up-left"></span></div>
+      <div class="drop">
+        <input type="file" id="up-file" accept="application/pdf,.pdf">
+        <div class="hint" id="up-hint" style="margin-top:6px"></div>
+      </div>
+      <ul class="files" id="up-list"></ul>
+      <div class="err hidden" id="up-err"></div>
+      <div style="margin-top:12px"><button class="btn" id="btn-up" disabled>Upload PDF · رفع</button></div>
+    </div>
+  </section>
+
+</div>
+<div id="modal-root"></div>
+</body>
+</html>

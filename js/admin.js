@@ -205,6 +205,11 @@
       } else { if (r.auto == null) r.auto = null; r.final = 0; r.flags.push([qs.length ? `not submitted (${qs.length} question(s) locked)` : "not submitted", true]); }
       ROWS.push(r);
     });
+    // the same student (name + section) under two or more emails = a second attempt with fresh numbers
+    const norm = (x) => String(x || "").toLowerCase().normalize("NFKD").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[^a-z\u0621-\u064A]+/g, " ").trim();
+    const groups = new Map();
+    ROWS.forEach((r) => { if (r.test) return; const k = norm(r.name) + "|" + r.section; (groups.get(k) || groups.set(k, []).get(k)).push(r); });
+    groups.forEach((g) => { const emails = [...new Set(g.map((r) => r.email))]; if (emails.length > 1) g.forEach((r) => r.flags.push([`same name + section started with ${emails.length} emails: ${emails.filter((e) => e !== r.email).join(", ")}`, true])); });
     const t2 = performance.now();
     $("load-info").textContent = `Loaded ${att.length} attempts, ${qa.length} closed questions, ${sub.length} submissions, ${upl.length} PDFs from ${B.label} in ${(t1 - t0).toFixed(0)} ms; graded in ${(t2 - t1).toFixed(0)} ms. Last refresh ${new Date().toLocaleTimeString()}.`;
     fillFilters(); render();

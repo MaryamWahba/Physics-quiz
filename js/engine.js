@@ -149,7 +149,7 @@
     capacitors: { name: "Capacitors: C1 and C2 in series, parallel with C3, battery V", needs: ["C1", "C2", "C3", "V"], draw: figQ2 },
     resistors: { name: "Resistors: R1 + (R2 ∥ R3), battery E with internal resistance r", needs: ["E", "r", "R1", "R2", "R3"], draw: figQ4 },
     kirchhoff: { name: "Two-loop circuit: E1 + R1 | R3 | E2 + R2, currents I1 I2 I3", needs: ["E1", "E2", "R1", "R2", "R3"], draw: (v) => figQ5(v, false) },
-    kirchhoff_plain: { name: "Two-loop circuit, no current arrows: E1 (r1) + R1 | R3 | E2 (r2) + R2", needs: ["E1", "E2", "R1", "R2", "R3", "r1", "r2"], draw: (v) => figQ5(v, true) },
+    kirchhoff_plain: { name: "Two-loop circuit, no current arrows: E1 + R1 | R3 | E2 + R2 (r1, r2 shown if defined)", needs: ["E1", "E2", "R1", "R2", "R3"], draw: (v) => figQ5(v, true) },
   };
 
   /* ================= students' numbers ================= */

@@ -41,7 +41,7 @@ window.SSQ_CONFIG = {
   /* ---- Google Drive upload receivers: the Web-app URLs of apps-script/Code.gs, one per TA account
          (2–4 URLs spread the load of 1500 uploads). Empty = PDFs are not stored (demo). ---- */
   UPLOAD_ENDPOINTS: [
-    "https://script.google.com/macros/s/AKfycbz3nOotNwxTfbJCU5hzNli6jxKeBNaGt-7rNxFdCapvOiW4PQb2Saabs_hnr45xI4da/exec",   // Marim
+    "https://script.google.com/macros/s/AKfycbzK6dFAVYGB5lASzmiSeaabIWgCJoJX2evrv1K3ARFjOVjIuXHZsgzC9v4YsolWBqha/exec",   // Marim
     // "paste TA 2's /exec link here",
     // "paste TA 3's /exec link here",
   ],

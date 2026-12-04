@@ -25,13 +25,26 @@
     BANK = JSON.parse(new TextDecoder().decode(pt));
     if (!BANK.questions) throw new Error("bad key file");
   }
+  /* The passphrase is asked only when it is really needed: to load the default questions (nothing saved yet, or
+     "Load default questions") and to lock the emergency backup key. Signing in needs only the TA email + password. */
+  async function ensureBank() {
+    if (BANK) return true;
+    for (let tries = 0; tries < 5; tries++) {
+      const p = window.prompt(tries ? "Wrong passphrase. Try again — answer-key passphrase:" : "Answer-key passphrase (needed for the default questions and the backup key):");
+      if (p === null) return false;
+      try { await unlockKey(p.trim()); PASS = p.trim(); return true; } catch (e) {}
+    }
+    return false;
+  }
+  SSQ.adminEnsureBank = ensureBank;
   /* the question set in use: the saved one (database / local demo store), else the defaults (not saved yet) */
   async function loadQuestions() {
     let qs = null, ans = null;
     try { const r = await LIVE.getDoc("config", "secret"); if (r.ok && r.doc.questions && r.doc.questions.length) qs = r.doc.questions; } catch (e) {}
     try { const r = await LIVE.getDoc("config", "answers"); if (r.ok && r.doc.answers) ans = r.doc.answers; } catch (e) {}
     if (qs && ans) { QSET = qs; ANSWERS = ans; QSOURCE = "saved"; }
-    else { QSET = JSON.parse(JSON.stringify(BANK.questions)); ANSWERS = JSON.parse(JSON.stringify(BANK.answers)); QSOURCE = "defaults"; }
+    else if (await ensureBank()) { QSET = JSON.parse(JSON.stringify(BANK.questions)); ANSWERS = JSON.parse(JSON.stringify(BANK.answers)); QSOURCE = "defaults"; }
+    else { QSET = []; ANSWERS = {}; QSOURCE = "none"; }
   }
   SSQ.adminState = () => ({ QSET, ANSWERS, QSOURCE, BANK, LIVE, opens, closes, rows: ROWS, salt: saltFor() });
   SSQ.adminSetQuestions = (qs, ans, src) => { QSET = qs; ANSWERS = ans; QSOURCE = src || QSOURCE; paintSettings(); };
@@ -39,13 +52,12 @@
   $("lg-go").onclick = async () => {
     const err = $("lg-err"); err.classList.add("hidden"); $("lg-go").disabled = true;
     try {
-      try { await unlockKey($("lg-key").value); PASS = $("lg-key").value; } catch (e) { throw new Error("Wrong answer-key passphrase."); }
       if (SSQ.liveConfigured) await LIVE.adminLogin($("lg-email").value.trim(), $("lg-pass").value);
       $("login").classList.add("hidden"); $("app").classList.remove("hidden"); init();
     } catch (e) { err.textContent = String(e.message || e).replace("INVALID_LOGIN_CREDENTIALS", "Wrong email or password").replace("INVALID_PASSWORD", "Wrong password"); err.classList.remove("hidden"); }
     $("lg-go").disabled = false;
   };
-  ["lg-email", "lg-pass", "lg-key"].forEach((id) => $(id).addEventListener("keydown", (e) => e.key === "Enter" && $("lg-go").click()));
+  ["lg-email", "lg-pass"].forEach((id) => $(id).addEventListener("keydown", (e) => e.key === "Enter" && $("lg-go").click()));
 
   /* ---------- rendering helpers ---------- */
   function renderMixed(el, str) {
@@ -312,6 +324,7 @@
       }
       const data = { kind: "physics-quiz-backup", v: 1, made: new Date().toISOString(), project: (C.FIREBASE || {}).projectId || "", salt: saltFor(),
         questions: QSET, answers: ANSWERS, opens, closes, marks: SSQ.totalMarks(QSET) };
+      if (!(await ensureBank())) throw new Error("the answer-key passphrase is needed to lock the backup file");
       const enc = await SSQ.lockJSON(data, PASS);
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(enc)], { type: "application/json" }));
       a.download = `quiz-backup-key-${new Date().toISOString().slice(0, 10)}.json`; document.body.appendChild(a); a.click(); a.remove();

@@ -168,12 +168,17 @@
   SSQ.Editor = {
     init() {
       const st = SSQ.adminState(); D = toDraft(st.QSET, st.ANSWERS); render(); setDirty(false);
-      if (st.QSOURCE !== "saved") status("These are the default questions. Edit them if you like, then press <b>Save questions</b> so students get them.", "");
+      if (st.QSOURCE === "none") status("No questions are saved yet. Press <b>Load default questions</b> (it asks for the answer-key passphrase), then <b>Save questions</b>.", "bad");
+      else if (st.QSOURCE !== "saved") status("These are the default questions. Edit them if you like, then press <b>Save questions</b> so students get them.", "");
       const list = $("qe-list");
       list.addEventListener("input", onInput); list.addEventListener("change", (e) => { if (e.target.dataset.act === "img") onImage(e); else if (e.target.tagName === "SELECT") onInput(e); });
       list.addEventListener("click", onClick);
       $("qe-add").onclick = () => { D.push(blank()); setDirty(true); render(); document.querySelector(`[data-q="${D.length - 1}"]`).scrollIntoView({ behavior: "smooth" }); };
-      $("qe-defaults").onclick = () => { if (!confirm("Replace the questions in the editor with the default 5 questions? (Nothing is saved until you press Save.)")) return; D = toDraft(st.BANK.questions, st.BANK.answers); setDirty(true); render(); };
+      $("qe-defaults").onclick = async () => {
+        if (!(await SSQ.adminEnsureBank())) return;
+        const bank = SSQ.adminState().BANK;
+        if (!confirm(`Replace the questions in the editor with the ${bank.questions.length} default questions? (Nothing is saved until you press Save.)`)) return;
+        D = toDraft(bank.questions, bank.answers); setDirty(true); render(); };
       $("qe-undo").onclick = () => { if (dirty && !confirm("Throw away your unsaved changes?")) return; const s2 = SSQ.adminState(); D = toDraft(s2.QSET, s2.ANSWERS); setDirty(false); render(); status(""); };
       $("qe-save").onclick = save; $("qe-test").onclick = tryTest;
       window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });

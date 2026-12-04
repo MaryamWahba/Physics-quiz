@@ -124,15 +124,17 @@
       T(200, 62, `R₁ = ${R1} Ω`, "middle") + T(xm + 16, 125, `R₂ = ${R2} Ω`) + T(xr + 16, 125, `R₃ = ${R3} Ω`) +
       T(20, 243, "battery = emf ε with internal resistance r") + svgClose;
   }
-  function figQ5({ E1, E2, R1, R2, R3 }) {
+  function figQ5({ E1, E2, R1, R2, R3, r1, r2 }, plain) {
     const xl = 100, xm = 270, xr = 440, yt = 40, yb = 220;
     return svgOpen(550, 255) + L(xl, yt, xr, yt) + L(xl, yb, xr, yb) + L(xl, yt, xl, yb) + L(xm, yt, xm, yb) + L(xr, yt, xr, yb) +
       resV(xl, 85) + batV(xl, 165) + resV(xm, 130) + resV(xr, 85) + batV(xr, 165) +
-      `<g stroke="#3b4cca">${arrowV(xl + 28, 165, true)}${arrowV(xm + 28, 130, false)}${arrowV(xr - 28, 165, true)}</g>` + svgMid +
+      (plain ? "" : `<g stroke="#3b4cca">${arrowV(xl + 28, 165, true)}${arrowV(xm + 28, 130, false)}${arrowV(xr - 28, 165, true)}</g>`) + svgMid +
       T(xl - 16, 90, `R₁ = ${R1} Ω`, "end") + T(xl - 22, 155, "+", "middle") + T(xl - 20, 185, `ε₁ = ${E1} V`, "end") +
+      (plain && r1 != null ? T(xl - 20, 205, `r₁ = ${r1} Ω`, "end") : "") +
       T(xm - 16, 135, `R₃ = ${R3} Ω`, "end") +
       T(xr + 16, 90, `R₂ = ${R2} Ω`) + T(xr + 22, 155, "+", "middle") + T(xr + 20, 185, `ε₂ = ${E2} V`) +
-      `<g fill="#3b4cca">${T(xl + 38, 170, "I₁")}${T(xm + 38, 135, "I₃")}${T(xr - 38, 170, "I₂", "end")}</g>` +
+      (plain && r2 != null ? T(xr + 20, 205, `r₂ = ${r2} Ω`) : "") +
+      (plain ? "" : `<g fill="#3b4cca">${T(xl + 38, 170, "I₁")}${T(xm + 38, 135, "I₃")}${T(xr - 38, 170, "I₂", "end")}</g>`) +
       dot(xm, yt) + dot(xm, yb) + T(xm, yt - 10, "a", "middle") + T(xm, yb + 22, "b", "middle") + svgClose;
   }
 
@@ -140,7 +142,8 @@
   SSQ.FIGURES = {
     capacitors: { name: "Capacitors: C1 and C2 in series, parallel with C3, battery V", needs: ["C1", "C2", "C3", "V"], draw: figQ2 },
     resistors: { name: "Resistors: R1 + (R2 ∥ R3), battery E with internal resistance r", needs: ["E", "r", "R1", "R2", "R3"], draw: figQ4 },
-    kirchhoff: { name: "Two-loop circuit: E1 + R1 | R3 | E2 + R2, currents I1 I2 I3", needs: ["E1", "E2", "R1", "R2", "R3"], draw: figQ5 },
+    kirchhoff: { name: "Two-loop circuit: E1 + R1 | R3 | E2 + R2, currents I1 I2 I3", needs: ["E1", "E2", "R1", "R2", "R3"], draw: (v) => figQ5(v, false) },
+    kirchhoff_plain: { name: "Two-loop circuit, no current arrows: E1 (r1) + R1 | R3 | E2 (r2) + R2", needs: ["E1", "E2", "R1", "R2", "R3", "r1", "r2"], draw: (v) => figQ5(v, true) },
   };
 
   /* ================= students' numbers ================= */

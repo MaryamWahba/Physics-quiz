@@ -15,7 +15,7 @@
   $("lg-live").classList.toggle("hidden", !SSQ.liveConfigured);
 
   /* ---------- default questions (encrypted; the passphrase unlocks them) ---------- */
-  let BANK = null, QSET = [], ANSWERS = {}, QSOURCE = "";
+  let BANK = null, QSET = [], ANSWERS = {}, QSOURCE = "", PASS = "";
   async function unlockKey(pass) {
     const j = await (await fetch("js/bank.enc.json", { cache: "no-store" })).json();
     const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -39,7 +39,7 @@
   $("lg-go").onclick = async () => {
     const err = $("lg-err"); err.classList.add("hidden"); $("lg-go").disabled = true;
     try {
-      try { await unlockKey($("lg-key").value); } catch (e) { throw new Error("Wrong answer-key passphrase."); }
+      try { await unlockKey($("lg-key").value); PASS = $("lg-key").value; } catch (e) { throw new Error("Wrong answer-key passphrase."); }
       if (SSQ.liveConfigured) await LIVE.adminLogin($("lg-email").value.trim(), $("lg-pass").value);
       $("login").classList.add("hidden"); $("app").classList.remove("hidden"); init();
     } catch (e) { err.textContent = String(e.message || e).replace("INVALID_LOGIN_CREDENTIALS", "Wrong email or password").replace("INVALID_PASSWORD", "Wrong password"); err.classList.remove("hidden"); }
@@ -300,6 +300,25 @@
   };
 
   /* ---------- tools ---------- */
+  /* ---------- emergency backup key (for fallback.html) ---------- */
+  $("s-backup").onclick = async () => {
+    const st = $("s-backup-st"); st.textContent = "";
+    try {
+      if (SSQ.liveConfigured && B !== LOCAL) {
+        await loadQuestions();
+        const r = await LIVE.getDoc("config", "secret"); if (r.ok && r.doc.salt) LIVE_SALT = r.doc.salt;
+        if (QSOURCE !== "saved") throw new Error("save the questions first (Questions tab → Save questions)");
+        if (!LIVE_SALT) throw new Error("save the quiz time first");
+      }
+      const data = { kind: "physics-quiz-backup", v: 1, made: new Date().toISOString(), project: (C.FIREBASE || {}).projectId || "", salt: saltFor(),
+        questions: QSET, answers: ANSWERS, opens, closes, marks: SSQ.totalMarks(QSET) };
+      const enc = await SSQ.lockJSON(data, PASS);
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(enc)], { type: "application/json" }));
+      a.download = `quiz-backup-key-${new Date().toISOString().slice(0, 10)}.json`; document.body.appendChild(a); a.click(); a.remove();
+      st.innerHTML = `<span class="ok">✔ downloaded (${QSET.length} questions, ${SSQ.totalMarks(QSET)} marks)</span>`;
+    } catch (e) { st.innerHTML = `<span class="bad">Not made: ${esc(e.message)}</span>`; }
+  };
+
   $("t-self").onclick = async () => {
     if (!SSQ.liveConfigured) log("Firebase is not configured (config.js) — skipping the database test.");
     else {

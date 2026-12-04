@@ -62,14 +62,14 @@
         "التجهيز", "ورق مقاس A4، وقلم حبر، وآلة حاسبة علمية، وهاتف مشحون عليه تطبيق لمسح المستندات وحفظها بصيغة PDF، مثل تطبيق Google Drive أو تطبيق Notes في الآيفون أو CamScanner."],
       ["Your own numbers", "Your questions are generated from <b>your own email</b>, so every student has different numbers and circuits. Your <b>name and paper code are printed across every question</b>, so any shared screenshot shows who it came from.",
         "أرقامك الخاصة", "تُكوَّن أسئلتك من <b>بريدك الإلكتروني</b>، فلكل طالب أرقام ودوائر مختلفة عن زملائه. و<b>اسمك وكود ورقتك مكتوبان على كل سؤال</b>، فإذا أُرسلت صورة من الشاشة لأي شخص يُعرف صاحبها."],
-      ["Every step counts", "Each question is split into <b>checkpoint steps</b>, and each step earns part of the question's mark. Type the result of every step. A final answer alone is not enough.",
-        "كل خطوة لها درجة", "كل سؤال مقسّم إلى <b>خطوات</b>، ولكل خطوة جزء من درجة السؤال. اكتب ناتج كل خطوة في خانتها، فالإجابة النهائية وحدها لا تكفي."],
+      ["Solve in full detail", "Each question is split into <b>steps</b>, and each step earns part of the question's mark. For every step, your paper must show <b>the law you used, the substitution with numbers and units, and the result</b>, and you type that result in its box. <b>A step with no written working gets zero, even if the typed number is right.</b> A final answer alone gets nothing.",
+        "الحل بالتفصيل", "كل سؤال مقسّم إلى <b>خطوات</b>، ولكل خطوة جزء من درجة السؤال. ويجب أن يظهر في ورقتك لكل خطوة <b>القانون المستخدم، ثم التعويض بالأرقام مع الوحدات، ثم الناتج</b>، وتكتب هذا الناتج في خانته على الشاشة. <b>الخطوة التي ليس لها حل مكتوب درجتها صفر، حتى لو كان الرقم المكتوب على الشاشة صحيحًا.</b> والإجابة النهائية وحدها لا تأخذ أي درجة."],
       ["Work by hand", "Solve on paper. At the top of <b>every page</b> write your name, section, TA and the <b>paper code</b>. For each question copy the given data (draw the circuit), then every step with its formula and units.",
         "الحل بخط اليد", "حُلّ على الورق، واكتب في أعلى <b>كل صفحة</b> اسمك والسكشن واسم المعيد و<b>كود الورقة</b>. في كل سؤال اكتب المعطيات وارسم الدائرة أولًا، ثم اكتب كل خطوة بالقانون والوحدة."],
       ["Stay on the page", `If you leave the page or switch to another app for <b>${C.LOCK_AFTER_AWAY_SEC} seconds or more</b>, the current question <b>closes immediately</b> (what you typed is kept). Shorter exits, refreshes and closing the page are all recorded and reported to your TA. On a laptop the quiz runs in full screen.`,
         "ابقَ في الصفحة", `إذا خرجت من الصفحة أو فتحت تطبيقًا آخر لمدة <b>${ar(C.LOCK_AFTER_AWAY_SEC)} ثوانٍ أو أكثر</b>، يُغلق السؤال الحالي <b>فورًا</b> ويُحفظ ما كتبته فيه فقط. وأي خروج أقصر من ذلك، أو إعادة تحميل للصفحة، أو إغلاق لها، يُسجَّل ويصل إلى المعيد. وعلى اللابتوب يعمل الاختبار في وضع ملء الشاشة.`],
-      ["Answer format", "Type <b>numbers only</b>, in the unit written next to each box (pF, nC, μC, Ω, A …), rounded to <b>3 significant figures</b>. Do not type the unit. Very small or large numbers: <span class='kbd'>2.5e-3</span> or <span class='kbd'>2.5x10^-3</span>. Currents in Question 5 can be negative.",
-        "صيغة الإجابة", "اكتب <b>الرقم فقط</b> بالوحدة المكتوبة بجانب الخانة، مقرّبًا إلى <b>ثلاثة أرقام معنوية</b>، ولا تكتب الوحدة نفسها. ويمكنك كتابة الأرقام الصغيرة جدًا هكذا: <span class='kbd'>2.5e-3</span>. وقد تكون قيم التيار في السؤال الخامس سالبة."],
+      ["Answer format", "Type <b>numbers only</b>, in the unit written next to each box (pF, nC, μC, Ω, A …), rounded to <b>3 significant figures</b>. Do not type the unit. Very small or large numbers: <span class='kbd'>2.5e-3</span> or <span class='kbd'>2.5x10^-3</span>. Some answers can be negative (currents, change in energy): type the minus sign.",
+        "صيغة الإجابة", "اكتب <b>الرقم فقط</b> بالوحدة المكتوبة بجانب الخانة، مقرّبًا إلى <b>ثلاثة أرقام معنوية</b>، ولا تكتب الوحدة نفسها. ويمكنك كتابة الأرقام الصغيرة جدًا هكذا: <span class='kbd'>2.5e-3</span>. وقد تكون بعض الإجابات سالبة، مثل قيم التيار أو التغيّر في الطاقة، فاكتب علامة السالب."],
       ["Upload one PDF", `After the last question, upload your handwritten solution as <b>one PDF file only</b> (no photos, no Word), named exactly <span class='kbd'>Full name - Section N.pdf</span>, e.g. <span class='kbd'>Ahmed Mohamed Ali - Section 3.pdf</span>, within <b>${C.UPLOAD_MIN} minutes</b>. It goes straight to your TA. <b>No upload = zero.</b>`,
         "ارفع ملف PDF واحد", `بعد آخر سؤال، ارفع حلّك المكتوب بخط يدك في <b>ملف PDF واحد فقط</b> (لا تُقبل الصور ولا ملفات Word)، ويكون اسمه بالضبط: اسمك الكامل ثم السكشن، وذلك خلال <b>${ar(C.UPLOAD_MIN)} دقائق</b>. يصل الملف إلى المعيد مباشرة، و<b>من لا يرفع الملف يحصل على صفر.</b>`],
       ["Consistency", "Typed answers are checked against your PDF. If they do not match, or the work is missing or not yours, marks are removed. Your TA may ask you to explain any step of your solution.",
@@ -341,6 +341,7 @@
     if (sending) return; sending = true;
     const st = $("done-status"); let sawFail = false, attempt = 0;
     st.innerHTML = sendingHTML;
+    if (S.sendFailed) ensureUploader(); else $("upload-card").classList.add("hidden");
     await Promise.race([flush(), SSQ.sleep(20000)]);
     try {
       const r = await SSQ.retry(async () => {
@@ -350,15 +351,31 @@
         if (x.denied) { if (sawFail) return { ok: true, dup: true }; const e = new Error("refused: " + (x.detail || "")); e.fatal = true; throw e; }
         throw new Error("unknown");
       }, { tries: 10, base: 1500, max: 20000, onFail: () => { sawFail = true; const i = $("send-info"); if (i) i.textContent = `Connection problem — retrying (attempt ${attempt + 1})… keep this page open.`; } });
-      S.phase = "submitted"; S.submittedAt = SSQ.now(); S.dup = !!r.dup; save(true);
+      S.phase = "submitted"; S.submittedAt = SSQ.now(); S.dup = !!r.dup; S.sendFailed = false; save(true);
     } catch (e) {
-      sending = false;
-      st.innerHTML = `<h2 class="bad">Could not send your answers</h2><p>${esc(e.message)}</p>
-        <p>Do <b>not</b> close this page. Press <b>Try again</b>. If it keeps failing, download the backup file and give it to your TA together with your PDF.<br><span class="ar">لا تغلق الصفحة. اضغط «حاول مرة أخرى»، وإن استمرت المشكلة فحمّل ملف النسخة الاحتياطية وسلّمه للمعيد مع ملف الحل.</span></p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="btn-retry">Try again</button><button class="btn alt" id="btn-backup">Download backup</button></div>`;
-      $("btn-retry").onclick = send; $("btn-backup").onclick = downloadBackup; return;
+      sending = false; S.sendFailed = true; S.sendError = String(e.message || e).slice(0, 200); save(true);
+      renderUnsent(); return;
     }
     sending = false; showDone();
+  }
+  /* fallback: the answers database could not be reached. The answers stay on this device and travel with the PDF to Drive. */
+  function renderUnsent() {
+    $("done-status").innerHTML = `<h2 class="bad">Your answers could not reach the main server</h2>
+      <p>Your answers are safe on this device. <b>Upload your PDF below now</b>: your typed answers are attached to it as a backup, so your TA still gets everything. Then press <b>Try again</b>.<br>
+      <span class="ar">إجاباتك محفوظة على هذا الجهاز. <b>ارفع ملف الحل الآن من الأسفل</b>، وستُرسل إجاباتك معه كنسخة احتياطية فتصل كاملة إلى المعيد، ثم اضغط «حاول مرة أخرى».</span></p>
+      <p>Paper code: <span class="bigcode" style="font-size:1.4rem">${esc(S.code)}</span></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="btn-retry">Try again</button><button class="btn alt" id="btn-backup">Download backup file</button></div>
+      <p class="hint">Do not close this page. If the upload also fails, download the backup file and send it with your PDF to your TA. · لا تغلق الصفحة، وإن فشل الرفع أيضًا فحمّل ملف النسخة الاحتياطية وأرسله مع ملف الحل للمعيد.</p>`;
+    $("btn-retry").onclick = send; $("btn-backup").onclick = downloadBackup;
+    ensureUploader();
+  }
+  function uploaderCtx(deadline) {
+    return { id: S.id, code: S.code, name: S.name, email: S.email, section: S.section, ta: S.ta, deadline, uploads: S.uploads, persist: () => save(true),
+      backup: () => ({ answers: JSON.stringify(payload().answers), saved: S.phase === "submitted" ? 1 : 0, finished: S.frozenAt || "", reason: String(S.reason || "").slice(0, 60) }) };
+  }
+  function ensureUploader() {
+    if (upCtx && upCtx.id === S.id && !$("upload-card").classList.contains("hidden")) return;
+    setupUploader(uploaderCtx((S.frozenAt || SSQ.now()) + UPM + 60000));
   }
   function downloadBackup() {
     const blob = new Blob([JSON.stringify(Object.assign({ paperCode: S.code }, payload()), null, 2)], { type: "application/json" });
@@ -369,6 +386,7 @@
   function showDone() {
     show("screen-done"); window.scrollTo(0, 0);
     if (S.phase === "submitting") {
+      if (S.sendFailed) { if (!sending) renderUnsent(); return; }
       $("upload-card").classList.add("hidden");
       if (!sending) $("done-status").innerHTML = sendingHTML;
       if (!sending && !jitterPending) send();
@@ -379,7 +397,7 @@
       <p class="hint" style="margin-top:12px">Submitted ${fmtT(S.submittedAt)} (Cairo). <b>You are not finished:</b> upload your PDF below. Your mark is announced by your TA.</p>
       <a href="#" class="small-link" id="lnk-switch">Not you? Start as a different student on this device</a>`;
     $("lnk-switch").onclick = (e) => { e.preventDefault(); localStorage.removeItem(LS); location.reload(); };
-    setupUploader({ id: S.id, code: S.code, name: S.name, email: S.email, section: S.section, ta: S.ta, deadline: S.submittedAt + UPM, uploads: S.uploads, persist: () => save(true) });
+    setupUploader(uploaderCtx(S.submittedAt + UPM));
   }
 
   const normFile = (s) => String(s).toLowerCase().replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/\.pdf$/i, "").replace(/[^a-z0-9؀-ۿ]+/g, " ").trim();
@@ -431,9 +449,10 @@
     const f = picked, idx = upCtx.uploads.length + 1, st = () => $("up-state");
     st() && (st().innerHTML = `<span class="spin sm"></span> uploading…`);
     try {
-      const j = await SSQ.uploadPdf({ sid: upCtx.id, code: upCtx.code, name: upCtx.name, email: upCtx.email, section: upCtx.section, ta: upCtx.ta, idx, fileName: f.name, test: TEST ? 1 : 0 }, f);
-      const rec = await SSQ.retry(() => B.createDoc("uploads", `${upCtx.id}_${idx}`, { sid: upCtx.id, code: upCtx.code, idx, name: String(j.name || f.name).slice(0, 120), path: String(j.id || ""), size: f.size, type: "application/pdf", url: String(j.url || "") }), { tries: 5, base: 1200 });
-      if (rec.denied && !j.ok) throw new Error("The server refused this upload.");
+      const meta = Object.assign({ sid: upCtx.id, code: upCtx.code, name: upCtx.name, email: upCtx.email, section: upCtx.section, ta: upCtx.ta, idx, fileName: f.name, test: TEST ? 1 : 0 }, upCtx.backup ? upCtx.backup() : {});
+      const j = await SSQ.uploadPdf(meta, f);
+      // the PDF (and the backup answers) are in Drive now; the database note is only a convenience for the admin page
+      try { await SSQ.retry(() => B.createDoc("uploads", `${upCtx.id}_${idx}`, { sid: upCtx.id, code: upCtx.code, idx, name: String(j.name || f.name).slice(0, 120), path: String(j.id || ""), size: f.size, type: "application/pdf", url: String(j.url || "") }), { tries: 3, base: 1200 }); } catch (x) {}
       upCtx.uploads.push({ name: j.name || f.name, size: f.size, url: j.url || "" }); upCtx.persist && upCtx.persist();
       picked = null; $("up-file").value = "";
       const e = $("up-err"); e.className = "ok"; e.innerHTML = `✔ Saved for your TA as <b>${esc(j.name || f.name)}</b>. You are done. If you need to fix something, you may upload a corrected PDF before the time runs out.<br><span class="ar">✔ تم حفظ ملفك للمعيد. انتهيت.</span>`;

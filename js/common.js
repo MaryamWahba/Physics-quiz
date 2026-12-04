@@ -112,5 +112,22 @@
   /* tolerance: 2 % (covers 3-significant-figure rounding of intermediate steps), or 0.0005 absolute near zero */
   SSQ.within = (v, ans) => isFinite(v) && Math.abs(v - ans) <= Math.max(0.0005, 0.02 * Math.abs(ans));
 
-  if (typeof module !== "undefined") module.exports = SSQ;
+    /* AES-256-GCM with a PBKDF2 key from a passphrase (same scheme as the default question bank) */
+  const _b64e = (u) => { let s = ""; for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); };
+  const _b64d = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  async function _key(pass, salt, iter, use) {
+    const mat = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, mat, { name: "AES-GCM", length: 256 }, false, [use]);
+  }
+  SSQ.lockJSON = async function (obj, pass) {
+    const iter = 250000, salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await _key(pass, salt, iter, "encrypt"), new TextEncoder().encode(JSON.stringify(obj))));
+    return { v: 2, iter, salt: _b64e(salt), iv: _b64e(iv), ct: _b64e(ct) };
+  };
+  SSQ.unlockJSON = async function (j, pass) {
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: _b64d(j.iv) }, await _key(pass, _b64d(j.salt), j.iter, "decrypt"), _b64d(j.ct));
+    return JSON.parse(new TextDecoder().decode(pt));
+  };
+
+if (typeof module !== "undefined") module.exports = SSQ;
 })(typeof self !== "undefined" ? self : globalThis);

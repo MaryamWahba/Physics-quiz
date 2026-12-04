@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Emergency marking — Physics Quiz</title>
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+ .wrap.wide{max-width:1280px}
+ .row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+ .row>div{flex:1;min-width:220px}
+ .row label{margin-top:0}
+ .tblwrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:12px;max-height:70vh}
+ table.t{border-collapse:collapse;width:100%;font-size:.88rem}
+ table.t th{position:sticky;top:0;background:#eef1f8;text-align:left;padding:8px 10px;white-space:nowrap}
+ table.t td{padding:7px 10px;border-top:1px solid #edf0f6;white-space:nowrap;vertical-align:top}
+ .tag{display:inline-block;border-radius:99px;padding:0 8px;font-size:.76rem;font-weight:700;margin-right:4px}
+ .tag.y{background:#fef0c7;color:#93370d}.tag.r{background:#fee4e2;color:#b42318}.tag.g{background:#dcfae6;color:#067647}
+ .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+ .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+ .stat b{display:block;font-size:1.5rem;color:var(--accent)} .stat span{font-size:.82rem;color:var(--muted)}
+ table.k{border-collapse:collapse;font-size:.92rem;margin-top:8px}table.k td,table.k th{border-top:1px solid #edf0f6;padding:6px 10px;text-align:left}
+ ol.steps li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap wide">
+  <h1 style="margin-top:22px">Emergency marking</h1>
+  <p class="hint">Use this page only if the admin page cannot load results (the main database is down or over its free limit). Everything runs in this browser; nothing is sent anywhere. It works even when opened from the downloaded site folder on your computer.</p>
+
+  <div class="card">
+    <h2>1 · Unlock the backup key</h2>
+    <div class="row">
+      <div><label for="k-file">Backup key file (quiz-backup-key-….json)</label><input type="file" id="k-file" accept=".json,application/json"></div>
+      <div><label for="k-pass">Answer-key passphrase</label><input type="password" id="k-pass" autocomplete="off"></div>
+      <div style="flex:0 0 auto;min-width:0"><button class="btn" id="k-go">Unlock</button></div>
+    </div>
+    <p id="k-st" class="hint" style="margin-top:10px"></p>
+  </div>
+
+  <div class="card" id="c-data">
+    <h2>2 · Load the students' answers</h2>
+    <ol class="steps hint">
+      <li>Open the Drive folder <b>Physics Quiz Ch4-5 – Solutions</b> → open the sheet <b>Uploads log</b> → <b>File → Download → Comma-separated values (.csv)</b>.</li>
+      <li>If any student sent you a <b>quiz-backup-….json</b> file (their "Download backup file" button), add those too.</li>
+    </ol>
+    <div class="row">
+      <div><label for="d-csv">Uploads log (.csv)</label><input type="file" id="d-csv" accept=".csv,text/csv"></div>
+      <div><label for="d-json">Student backup files (.json, optional, several allowed)</label><input type="file" id="d-json" accept=".json,application/json" multiple></div>
+    </div>
+    <label class="check" style="margin-top:10px"><input type="checkbox" id="d-test"><span>Include TEST uploads</span></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn" id="d-go" disabled>Mark everyone</button>
+      <button class="btn alt" id="d-csvout" disabled>Download marks (CSV)</button>
+      <button class="btn alt" id="d-keys" disabled>Download answer keys for these students (CSV)</button>
+    </div>
+    <p id="d-st" class="hint" style="margin-top:10px"></p>
+    <div class="stats" id="stats"></div>
+    <div class="tblwrap hidden" id="tblwrap"><table class="t" id="tbl"></table></div>
+    <p class="hint" style="margin-top:10px"><b>Auto</b> is the mark from the typed answers. As in the normal admin page, check each PDF: a step with no written working gets zero. Students marked <span class="tag y">no typed answers</span> are marked from their PDF using the answer key.</p>
+  </div>
+
+  <div class="card">
+    <h2>3 · One student's numbers and answer key</h2>
+    <div class="row">
+      <div><label for="l-email">Student email</label><input type="email" id="l-email" placeholder="student@university.edu"></div>
+      <div style="flex:0 0 auto;min-width:0"><button class="btn" id="l-go" disabled>Show</button></div>
+    </div>
+    <div id="l-out"></div>
+  </div>
+  <p style="height:40px"></p>
+</div>
+<script src="js/common.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/fallback.js"></script>
+</body>
+</html>

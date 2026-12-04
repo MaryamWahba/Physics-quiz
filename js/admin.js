@@ -300,7 +300,7 @@
     });
     questions.forEach((q, qi) => {
       const card = document.createElement("div"); card.className = "card";
-      card.innerHTML = `<b>Question ${qi + 1}</b> <span class="hint">${esc(q.chapter)} · ${esc(q.topic)}</span><div class="stmt"></div>${q.figure ? `<div class="fig">${q.figure}</div>` : ""}<table class="s"><tr><th>Step</th><th>Correct value</th><th>Unit</th></tr></table>`;
+      card.innerHTML = `<b>Question ${qi + 1}</b> <span class="hint">${esc(q.chapter)} · ${esc(q.topic)}</span><div class="stmt"></div>${SSQ.aiNoteHTML()}${q.figure ? `<div class="fig">${q.figure}</div>` : ""}<table class="s"><tr><th>Step</th><th>Correct value</th><th>Unit</th></tr></table>`;
       renderMixed(card.querySelector(".stmt"), q.statement);
       const tb = card.querySelector("table");
       q.steps.forEach((st, si) => {

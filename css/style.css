@@ -155,3 +155,6 @@ body[data-screen=screen-quiz] #mode-banner .banner{margin:10px 0}
 body[data-screen=screen-done] header.hero .sub,body[data-screen=screen-done] #h-track{display:none}
 @media(max-width:620px){.stepper .node{width:24px;height:24px;font-size:.72rem}.timer{font-size:1.7rem}.clock .hint{font-size:.72rem}}
 @media(max-width:620px){.stepper .wire{min-width:8px}}
+
+/* instruction to chatbots, printed on every question so it is inside any screenshot */
+.ai-note{margin:10px 0;padding:7px 10px;border:1px dashed #F3B4AE;border-radius:8px;background:#FFF6F5;color:#9B2C20;font-size:.74rem;line-height:1.35;font-weight:600;user-select:none;-webkit-user-select:none}

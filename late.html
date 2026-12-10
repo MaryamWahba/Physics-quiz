@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Late PDF upload — Physics Quiz</title>
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<style>.ok-box{margin-top:14px;padding:12px 14px;border-radius:10px;background:#ECFDF3;color:#067647;font-weight:600}</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow" style="margin-top:22px">Physics, Chapters 4 &amp; 5</p>
+  <h1>Upload your solution (late) · Eng. Marim Mahmoud's sections only</h1>
+  <p class="hint">Only for <b>Eng. Marim Mahmoud's students</b> who took the quiz but could not upload their PDF in time.<br><span class="ar">هذه الصفحة لطلاب <b>م. مريم محمود فقط</b> الذين دخلوا الاختبار ولم يتمكنوا من رفع ملف الحل في الوقت المحدد.</span></p>
+  <div class="card">
+    <label for="n">Full name (the same as in the quiz) · الاسم الكامل كما كتبته في الاختبار</label>
+    <input type="text" id="n" autocomplete="name">
+    <label for="e">Email (the same one you used in the quiz) · نفس البريد الذي استخدمته في الاختبار</label>
+    <input type="email" id="e" autocomplete="email" inputmode="email">
+    <div class="row2">
+      <div><label for="s">Section · السكشن</label><select id="s"><option value="">— choose —</option></select></div>
+      <div><label for="t">Your TA · المعيد</label><select id="t" disabled></select></div>
+    </div>
+    <label for="f">Your solution: ONE PDF file, up to 10 MB · ملف الحل: ملف PDF واحد بحد أقصى ١٠ ميجابايت</label>
+    <input type="file" id="f" accept="application/pdf,.pdf">
+    <p class="err hidden" id="err" style="margin-top:12px"></p>
+    <button class="btn" id="go" style="margin-top:16px">Upload · ارفع الملف</button>
+    <div id="out"></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/backend.js"></script>
+<script>
+(function () {
+  const C = window.SSQ_CONFIG || {}, SSQ = window.SSQ, $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // only Eng. Marim Mahmoud's students: her sections, her name as TA
+  const MY_TA = "Marim Mahmoud", MY_SECTIONS = [2, 16, 17, 22, 27, 31, 32, 35, 38, 45];
+  MY_SECTIONS.forEach((n) => $("s").add(new Option("Section " + n, "Section " + n)));
+  $("t").add(new Option(MY_TA, MY_TA)); $("t").value = MY_TA;
+  const B = SSQ.getBackend("live");
+  let busy = false, done = 0;
+  const fail = (m) => { const e = $("err"); e.className = "err"; e.innerHTML = m; };
+  $("go").onclick = async () => {
+    if (busy) return;
+    $("err").className = "err hidden";
+    const name = $("n").value.replace(/[\\/:*?"<>|]/g, " ").replace(/\s+/g, " ").trim();
+    const email = SSQ.normEmail($("e").value), section = $("s").value, ta = $("t").value, f = $("f").files[0];
+    if (name.split(" ").filter((w) => w.length > 1).length < 2) return fail("Enter your full name. · اكتب اسمك الكامل.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail("Enter a valid email. · اكتب بريدًا صحيحًا.");
+    if (!section || ta !== MY_TA || !MY_SECTIONS.map((n) => "Section " + n).includes(section)) return fail("Choose your section. This page is only for Eng. Marim Mahmoud's sections. · اختر السكشن، والصفحة دي لسكاشن م. مريم محمود فقط.");
+    if (!f) return fail("Choose your PDF file. · اختر ملف الحل.");
+    let head = ""; try { head = await f.slice(0, 5).text(); } catch (x) {}
+    if (!/\.pdf$/i.test(f.name) || !head.startsWith("%PDF")) return fail("Only a PDF file is accepted, not photos or Word. · يُقبل ملف PDF فقط، لا صور ولا وورد.");
+    if (f.size > (C.MAX_UPLOAD_MB || 10) * 1048576) return fail("The file is bigger than 10 MB: scan again in lower quality. · الملف أكبر من ١٠ ميجابايت، صوّره بجودة أقل.");
+    busy = true; $("go").disabled = true; $("go").textContent = "Uploading… · جارٍ الرفع";
+    try {
+      const sid = await SSQ.idFor(email);
+      let code = "000000";
+      try { const q = await SSQ.loadQuiz(B, "db"); code = await SSQ.codeFor(email, q.salt); } catch (x) {}
+      const j = await SSQ.uploadPdf({ sid, code, name, email, section, ta, idx: 900 + (done++), fileName: f.name, test: 0, reason: "late upload page", finished: "", answers: "" }, f);
+      $("out").innerHTML = `<div class="ok-box">✔ Saved as “${esc(j.name || name + " - " + section + ".pdf")}”. You can close this page.<br>تم حفظ ملفك بنجاح، يمكنك إغلاق الصفحة.</div>`;
+      $("f").value = "";
+    } catch (e) {
+      fail("Upload failed: " + esc(e.message || e) + ". Check your internet and press Upload again. · فشل الرفع، تأكد من الإنترنت واضغط «ارفع الملف» مرة أخرى.");
+    }
+    busy = false; $("go").disabled = false; $("go").textContent = "Upload · ارفع الملف";
+  };
+})();
+</script>
+</body>
+</html>

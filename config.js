@@ -18,7 +18,7 @@ window.SSQ_CONFIG = {
   /* Leaving the page / switching app for at least this many seconds closes the current question. */
   LOCK_AFTER_AWAY_SEC: 10,
 
-  UPLOAD_MIN: 20,          // minutes allowed after submitting to upload the PDF
+  UPLOAD_MIN: 30,          // minutes allowed after submitting to upload the PDF
   MAX_UPLOAD_MB: 100,       // the single PDF
 
   /* ---- Form drop-downs: edit to your real sections / TAs (nothing else needs changing) ---- */

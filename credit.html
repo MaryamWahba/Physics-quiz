@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Physics Quiz 2 — Credit</title>
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .blank{margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line)}
+  .blank:first-of-type{border-top:0;padding-top:4px}
+  .blank .bt{font-weight:600;margin-bottom:8px}
+  .blank .bt .mk{font-weight:400;color:var(--muted);font-size:.85rem;margin-left:6px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+  .opt{display:flex;align-items:center;gap:10px;margin:0;padding:11px 12px;border:1.5px solid #B9C4D8;border-radius:var(--radius);background:#fff;font-weight:500;cursor:pointer;user-select:none;-webkit-user-select:none}
+  .opt input{width:18px;height:18px;margin:0;accent-color:var(--accent);flex:none}
+  .opt .l{font-family:var(--mono);font-weight:700;color:var(--muted)}
+  .opt.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px #DCE5FB}
+  .qimg{display:block;max-width:100%;width:440px;margin:10px auto 4px;background:#fff;user-select:none;-webkit-user-select:none;pointer-events:none}
+  table.mat{border-collapse:collapse;margin:12px 0 4px;font-size:.88rem;display:block;overflow-x:auto}
+  table.mat th,table.mat td{border:1px solid var(--line);padding:5px 8px;text-align:center;white-space:nowrap}
+  table.mat th{background:#EEF1F7}
+  .consts{margin-top:14px;font-size:.82rem;color:var(--muted);border-top:1px solid #E6EAF1;padding-top:8px}
+  .grp{font-size:.85rem;color:var(--muted);margin-bottom:2px}
+  ul.files{list-style:none;padding:0;margin:10px 0 0} ul.files li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #E6EAF1}
+  .modal h3{margin:0 0 8px} .modal .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+</style>
+<script src="credit-config.js"></script>
+<script defer src="js/credit.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="course" id="h-course"></p>
+    <h1 id="h-title">Physics Quiz 2</h1>
+    <p class="sub" id="h-sub"></p>
+    <div id="h-track"></div>
+  </header>
+  <div id="mode-banner"></div>
+
+  <!-- ============ INTRO ============ -->
+  <section id="screen-intro">
+    <div class="card">
+      <div class="status"><span class="dot" id="st-dot"></span><span id="st-text">Checking time…</span></div>
+      <div class="hint" id="st-sub" style="margin-top:4px"></div>
+    </div>
+
+    <div class="card">
+      <h2>Instructions · التعليمات</h2>
+      <ol class="rules" id="rules"></ol>
+    </div>
+
+    <div class="card" id="form-card">
+      <h2>Your details · بياناتك</h2>
+      <label for="f-name">Full name (as in the university records) · الاسم الكامل</label>
+      <input type="text" id="f-name" autocomplete="name" placeholder="First Middle Last">
+      <label for="f-email">Email: your university email or your Gmail · البريد الجامعي أو Gmail</label>
+      <input type="email" id="f-email" autocomplete="email" inputmode="email" placeholder="name@gmail.com">
+      <div class="hint" style="margin-top:6px">Use <b>one</b> email only: one attempt per email.<br><span class="ar">استخدم بريدًا واحدًا فقط، محاولة واحدة لكل بريد.</span></div>
+      <div id="pass-row" class="hidden"><label for="f-pass">TA test passphrase</label><input type="password" id="f-pass" autocomplete="off"></div>
+      <label class="check"><input type="checkbox" id="f-ok"><span>I have paper, a pen and a calculator ready, I will solve on my own, and I will not leave this page. / جهّزت الورق والقلم والآلة الحاسبة، وسأحل بنفسي ولن أغادر هذه الصفحة.</span></label>
+      <div class="err hidden" id="f-err"></div>
+      <div style="margin-top:18px"><button class="btn" id="btn-start" disabled>Start quiz · ابدأ الاختبار</button></div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="screen-quiz" class="hidden">
+    <div class="topbar">
+      <div class="in">
+        <div class="stepper" id="stepper" aria-label="Progress"></div>
+        <div class="clock"><div class="timer" id="timer" aria-live="off">--:--</div><span class="hint">left on part <b id="qpos">1</b> · الوقت المتبقي</span></div>
+      </div>
+      <div class="drain" id="drain"><i id="prog"></i></div>
+    </div>
+    <div class="idline"><span id="who"></span><span>Whole quiz ends in <b id="tleft">--:--</b></span></div>
+    <div class="card fs-warn hidden" id="fs-warn">You left full-screen mode (recorded). <button class="btn small" id="btn-fs">Return to full screen</button></div>
+    <div class="card note" style="margin-top:14px">
+      <b>Choose the correct answer for every blank.</b> You cannot come back to a part once it closes.
+      <div class="ar"><b>اختر الإجابة الصحيحة لكل فراغ.</b> لا يمكن الرجوع إلى جزء بعد إغلاقه.</div>
+    </div>
+    <div id="questions"></div>
+    <div class="submitbar">
+      <button class="btn good" id="btn-next">Save and go on</button>
+      <span class="hint" id="next-hint">The part also closes by itself when its time runs out.</span>
+    </div>
+  </section>
+
+  <!-- ============ DONE ============ -->
+  <section id="screen-done" class="hidden">
+    <div class="card" id="done-status"></div>
+  </section>
+
+</div>
+<div id="modal-root"></div>
+</body>
+</html>

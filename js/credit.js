@@ -78,10 +78,10 @@
         "التجهيز", "ورق وقلم وآلة حاسبة علمية للحل."],
       ["Choose", "Pick one answer for every blank. A blank with no answer gets zero. The order of the choices is different for every student.",
         "اختر", "اختر إجابة واحدة لكل فراغ، والفراغ الذي ليس له إجابة درجته صفر. ترتيب الاختيارات مختلف من طالب لآخر."],
-      ["Your code", "When the quiz starts you get a <b>personal code</b> (shown at the top of the quiz). Write it at the top of <b>every page</b> of your working. Your TA uses it to match your paper to your quiz.",
-        "الكود بتاعك", "أول ما الكويز يبدأ هيظهر لك <b>كود خاص بيك</b> فوق. اكتبه أعلى <b>كل ورقة</b> في حلّك، المعيد بيستخدمه عشان يربط ورقتك بالكويز بتاعك."],
-      ...(C.UPLOAD_FORM ? [["Upload your solution", "After you submit, the last screen has a link to a form: upload your written working there (one PDF or photos of your pages) <b>right away</b>.",
-        "ارفع الحل", "بعد التسليم هيظهر لك رابط فورم: ارفع عليه حلّك المكتوب (ملف PDF أو صور الورق) <b>فورًا</b>."]] : []),
+      ["Your code", "When the quiz starts you get a <b>personal code</b> (shown at the top of the quiz). Write <b>your full name and this code</b> at the top of <b>every page</b> of your working. Your TA uses them to match your paper to your quiz.",
+        "الكود بتاعك", "أول ما الكويز يبدأ هيظهر لك <b>كود خاص بيك</b> فوق. اكتب <b>اسمك بالكامل والكود دا</b> أعلى <b>كل ورقة</b> في حلّك، المعيد بيستخدمهم عشان يربط ورقتك بالكويز بتاعك."],
+      ...(C.UPLOAD_FORM ? [["Upload your solution", "After you submit, the last screen has a link to a form: upload your written working there (one PDF or photos of your pages) <b>right away</b>. Name the file with <b>your name and your department</b>, e.g. <i>Ahmed Mohamed Ali - Mechanical.pdf</i>.",
+        "ارفع الحل", "بعد التسليم هيظهر لك رابط فورم: ارفع عليه حلّك المكتوب (ملف PDF أو صور الورق) <b>فورًا</b>. اسم الملف لازم يكون فيه <b>اسمك وقسمك</b>، مثلًا <i>أحمد محمد علي - ميكانيكا.pdf</i>."]] : []),
       ["Stay on the page", `Leaving the page or switching app for <b>${C.LOCK_AFTER_AWAY_SEC} seconds or more</b> closes the current part immediately (your choices so far are kept). Shorter exits, reloads and closing the page are recorded and reported to your TA.`,
         "ابقَ في الصفحة", `الخروج من الصفحة أو فتح تطبيق آخر لمدة <b>${ar(C.LOCK_AFTER_AWAY_SEC)} ثوانٍ أو أكثر</b> يُغلق الجزء الحالي فورًا (ويُحفظ ما اخترته). وأي خروج أقصر أو إعادة تحميل يُسجَّل ويصل إلى المعيد.`],
     ];
@@ -296,7 +296,7 @@
     return `<div class="upload-box" style="margin:22px auto 6px;padding:18px;border:1.5px dashed var(--accent);border-radius:var(--radius);max-width:460px">
         <p style="margin:0 0 6px">Your code · الكود بتاعك</p>
         <div class="pcode-big">${esc(S.paper || "")}</div>
-        <p style="margin:0 0 12px"><b>Now upload your written solution</b> (one PDF or photos of your pages). Every page must show this code; type it in the form too. Use the same name and email.<span class="ar" dir="rtl" style="display:block;margin-top:6px">ارفع حلّك المكتوب دلوقتي (ملف PDF أو صور الورق). لازم الكود يكون مكتوب على كل ورقة، واكتبه كمان في الفورم، بنفس الاسم والبريد.</span></p>
+        <p style="margin:0 0 12px"><b>Now upload your written solution</b> (one PDF or photos of your pages). Every page must show <b>your full name and this code</b>; type the code in the form too. Name the file <b>your name - your department</b> (e.g. Ahmed Mohamed Ali - Mechanical.pdf). Use the same name and email.<span class="ar" dir="rtl" style="display:block;margin-top:6px">ارفع حلّك المكتوب دلوقتي (ملف PDF أو صور الورق). لازم <b>اسمك والكود</b> يكونوا مكتوبين على كل ورقة، واكتب الكود كمان في الفورم. سمّي الملف <b>اسمك - قسمك</b> (مثلًا أحمد محمد علي - ميكانيكا.pdf)، بنفس الاسم والبريد.</span></p>
         <a class="btn good" href="${C.UPLOAD_FORM}" target="_blank" rel="noopener">Upload your solution · ارفع الحل</a></div>`;
   }
   function showDone() {

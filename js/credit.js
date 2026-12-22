@@ -78,6 +78,8 @@
         "التجهيز", "ورق وقلم وآلة حاسبة علمية للحل."],
       ["Choose", "Pick one answer for every blank. A blank with no answer gets zero. The order of the choices is different for every student.",
         "اختر", "اختر إجابة واحدة لكل فراغ، والفراغ الذي ليس له إجابة درجته صفر. ترتيب الاختيارات مختلف من طالب لآخر."],
+      ...(C.UPLOAD_FORM ? [["Upload your solution", "After you submit, the last screen has a link to a form: upload your written working there (one PDF or photos of your pages) <b>right away</b>.",
+        "ارفع الحل", "بعد التسليم هيظهر لك رابط فورم: ارفع عليه حلّك المكتوب (ملف PDF أو صور الورق) <b>فورًا</b>."]] : []),
       ["Stay on the page", `Leaving the page or switching app for <b>${C.LOCK_AFTER_AWAY_SEC} seconds or more</b> closes the current part immediately (your choices so far are kept). Shorter exits, reloads and closing the page are recorded and reported to your TA.`,
         "ابقَ في الصفحة", `الخروج من الصفحة أو فتح تطبيق آخر لمدة <b>${ar(C.LOCK_AFTER_AWAY_SEC)} ثوانٍ أو أكثر</b> يُغلق الجزء الحالي فورًا (ويُحفظ ما اخترته). وأي خروج أقصر أو إعادة تحميل يُسجَّل ويصل إلى المعيد.`],
     ];
@@ -283,15 +285,22 @@
     } catch (e) { S.sendFailed = true; save(); }
     sending = false; showDone();
   }
+  function uploadBlock() {
+    if (!C.UPLOAD_FORM) return "";
+    return `<div class="upload-box" style="margin:22px auto 6px;padding:18px;border:1.5px dashed var(--accent);border-radius:var(--radius);max-width:460px">
+        <p style="margin:0 0 12px"><b>Now upload your written solution</b> (one PDF or photos of your pages). Use the same name and email.<span class="ar" dir="rtl" style="display:block;margin-top:6px">ارفع حلّك المكتوب دلوقتي (ملف PDF أو صور الورق) بنفس الاسم والبريد.</span></p>
+        <a class="btn good" href="${C.UPLOAD_FORM}" target="_blank" rel="noopener">Upload your solution · ارفع الحل</a></div>`;
+  }
   function showDone() {
     show("screen-done"); window.scrollTo(0, 0);
     if (S.phase === "submitting" && !S.sendFailed) { if (!sending) $("done-status").innerHTML = `<div class="spin"></div><h2>Sending your answers…</h2>`; return; }
     if (S.sendFailed) {
-      $("done-status").innerHTML = `<h2 class="bad">Your final answers did not reach the server yet</h2><p>Your choices were also sent part by part while you worked, so most of them are probably saved. Keep this page open and press <b>Try again</b>.<br><span class="ar">أبقِ الصفحة مفتوحة واضغط «حاول مرة أخرى».</span></p><button class="btn" id="btn-retry">Try again</button>`;
+      $("done-status").innerHTML = `<h2 class="bad">Your final answers did not reach the server yet</h2><p>Your choices were also sent part by part while you worked, so most of them are probably saved. Keep this page open and press <b>Try again</b>.<br><span class="ar">أبقِ الصفحة مفتوحة واضغط «حاول مرة أخرى».</span></p><button class="btn" id="btn-retry">Try again</button>${uploadBlock()}`;
       $("btn-retry").onclick = () => { S.sendFailed = false; send(); };
     } else {
       $("done-status").innerHTML = `<div class="tick">✓</div><h2>Answers received · تم استلام إجاباتك</h2>
-        <p class="hint">You are done; you can close this page. Your mark is announced by your TA. · انتهيت ويمكنك إغلاق الصفحة.</p>
+        ${uploadBlock()}
+        <p class="hint">${C.UPLOAD_FORM ? 'After uploading you are done. Your mark is announced by your TA.<span class="ar" dir="rtl" style="display:block">بعد رفع الحل تكون انتهيت.</span>' : "You are done; you can close this page. Your mark is announced by your TA. · انتهيت ويمكنك إغلاق الصفحة."}</p>
         <a href="#" class="small-link" id="lnk-switch">Not you? Start as a different student on this device</a>`;
       $("lnk-switch").onclick = (e) => { e.preventDefault(); localStorage.removeItem(LS); location.reload(); };
     }

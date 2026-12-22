@@ -7,7 +7,7 @@ window.CREDIT_CONFIG = {
   COURSE: "Physics · Credit",
 
   /* Paste the /exec URL of your CreditQuiz2 web app here (Deploy → New deployment → Web app). */
-  CREDIT_ENDPOINT: "",
+  CREDIT_ENDPOINT: "https://script.google.com/macros/s/AKfycbzqImZUmQumAZNxxLvsEy4xwbt1dMjNsS58fg42mb2uh-tF4zSgx6xRz_jwvrR17N0s/exec",
 
   /* Leaving the page / switching app for at least this many seconds closes the current part. */
   LOCK_AFTER_AWAY_SEC: 10

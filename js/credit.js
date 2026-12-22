@@ -78,6 +78,8 @@
         "التجهيز", "ورق وقلم وآلة حاسبة علمية للحل."],
       ["Choose", "Pick one answer for every blank. A blank with no answer gets zero. The order of the choices is different for every student.",
         "اختر", "اختر إجابة واحدة لكل فراغ، والفراغ الذي ليس له إجابة درجته صفر. ترتيب الاختيارات مختلف من طالب لآخر."],
+      ["Your code", "When the quiz starts you get a <b>personal code</b> (shown at the top of the quiz). Write it at the top of <b>every page</b> of your working. Your TA uses it to match your paper to your quiz.",
+        "الكود بتاعك", "أول ما الكويز يبدأ هيظهر لك <b>كود خاص بيك</b> فوق. اكتبه أعلى <b>كل ورقة</b> في حلّك، المعيد بيستخدمه عشان يربط ورقتك بالكويز بتاعك."],
       ...(C.UPLOAD_FORM ? [["Upload your solution", "After you submit, the last screen has a link to a form: upload your written working there (one PDF or photos of your pages) <b>right away</b>.",
         "ارفع الحل", "بعد التسليم هيظهر لك رابط فورم: ارفع عليه حلّك المكتوب (ملف PDF أو صور الورق) <b>فورًا</b>."]] : []),
       ["Stay on the page", `Leaving the page or switching app for <b>${C.LOCK_AFTER_AWAY_SEC} seconds or more</b> closes the current part immediately (your choices so far are kept). Shorter exits, reloads and closing the page are recorded and reported to your TA.`,
@@ -156,9 +158,13 @@
       name: f.name, email: f.email, startedAt: r.started, endsAt: r.endsAt,
       qi: 0, qStart: 0, qEnd: 0, choices: {}, qlog: [], pending: [],
       ev: { hidden: 0, blur: 0, aways: 0, awayMs: 0, locks: 0, reloads: 0, copy: 0, fsExit: 0, log: "" } };
-    show("screen-quiz"); $("who").textContent = S.name;
+    show("screen-quiz"); paintWho();
     openPart(0);
     clearInterval(timerH); timerH = setInterval(tick, 250);
+  }
+
+  function paintWho() {
+    $("who").innerHTML = `${esc(S.name)} <span class="pcode" title="Write this code at the top of every page of your working">Your code: <b>${esc(S.paper || "")}</b></span>`;
   }
 
   /* ---------- part screen ---------- */
@@ -288,7 +294,9 @@
   function uploadBlock() {
     if (!C.UPLOAD_FORM) return "";
     return `<div class="upload-box" style="margin:22px auto 6px;padding:18px;border:1.5px dashed var(--accent);border-radius:var(--radius);max-width:460px">
-        <p style="margin:0 0 12px"><b>Now upload your written solution</b> (one PDF or photos of your pages). Use the same name and email.<span class="ar" dir="rtl" style="display:block;margin-top:6px">ارفع حلّك المكتوب دلوقتي (ملف PDF أو صور الورق) بنفس الاسم والبريد.</span></p>
+        <p style="margin:0 0 6px">Your code · الكود بتاعك</p>
+        <div class="pcode-big">${esc(S.paper || "")}</div>
+        <p style="margin:0 0 12px"><b>Now upload your written solution</b> (one PDF or photos of your pages). Every page must show this code; type it in the form too. Use the same name and email.<span class="ar" dir="rtl" style="display:block;margin-top:6px">ارفع حلّك المكتوب دلوقتي (ملف PDF أو صور الورق). لازم الكود يكون مكتوب على كل ورقة، واكتبه كمان في الفورم، بنفس الاسم والبريد.</span></p>
         <a class="btn good" href="${C.UPLOAD_FORM}" target="_blank" rel="noopener">Upload your solution · ارفع الحل</a></div>`;
   }
   function showDone() {
@@ -317,7 +325,7 @@
     paintRules();
     S = load();
     if (S && S.phase === "quiz") {
-      show("screen-quiz"); $("who").textContent = S.name;
+      show("screen-quiz"); paintWho();
       S.ev.reloads++;
       const gap = now() - lastSeen(), before = S.qi;
       if (!TOUCH) $("fs-warn").classList.remove("hidden");
